@@ -1,0 +1,415 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EcoGenAI Dataset Explorer</title>
+    <link rel="stylesheet" href="{% static 'reconstruction/explorer.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container">
+            <p class="eyebrow">EcoGenAI</p>
+            <h1>NetCDF Dataset Explorer</h1>
+            <p class="subtitle">Read-only preview of the selected monthly drought-index series.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        {% if error_message %}
+            <section class="error-panel" role="alert">
+                <h2>Dataset unavailable</h2>
+                <p>{{ error_message }}</p>
+            </section>
+        {% else %}
+            <section class="summary" aria-label="Dataset summary">
+                <div class="dataset-heading">
+                    <div>
+                        <p class="label">Dataset</p>
+                        <h2>{{ series.dataset_name }}</h2>
+                    </div>
+                    <span class="variable-badge">{{ series.variable }}</span>
+                </div>
+
+                <dl class="metadata-grid">
+                    <div><dt>Variable</dt><dd>{{ series.variable }}</dd></div>
+                    <div><dt>Realization</dt><dd>{{ series.realization }}</dd></div>
+                    <div><dt>Coordinates</dt><dd>{{ series.latitude|floatformat:2 }}°N, {{ series.longitude|floatformat:2 }}°E</dd></div>
+                    <div><dt>Time range</dt><dd>{{ series.start_time|date:'M Y' }} – {{ series.end_time|date:'M Y' }}</dd></div>
+                </dl>
+            </section>
+
+            <section class="stats-grid" aria-label="Series statistics">
+                <article><p>Total observations</p><strong>{{ series.total_observations }}</strong></article>
+                <article><p>Missing values</p><strong>{{ series.missing_count }}</strong></article>
+                <article><p>Minimum</p><strong>{{ series.minimum|floatformat:3 }}</strong></article>
+                <article><p>Maximum</p><strong>{{ series.maximum|floatformat:3 }}</strong></article>
+                <article><p>Mean</p><strong>{{ series.mean|floatformat:3 }}</strong></article>
+                <article><p>Std. deviation</p><strong>{{ series.standard_deviation|floatformat:3 }}</strong></article>
+            </section>
+
+            <section class="panel" aria-labelledby="missing-analysis-title">
+                <div class="section-heading">
+                    <div>
+                        <p class="label">Data quality</p>
+                        <h2 id="missing-analysis-title">Missing Data Analysis</h2>
+                    </div>
+                    {% if simulation %}
+                        <span class="simulation-badge">Simulated copy</span>
+                    {% else %}
+                        <span class="status-badge">Original data</span>
+                    {% endif %}
+                </div>
+
+                <div class="analysis-grid">
+                    <article><p>Total expected</p><strong>{{ analysis.total_expected }}</strong></article>
+                    <article><p>Available</p><strong>{{ analysis.available_count }}</strong></article>
+                    <article><p>Missing</p><strong>{{ analysis.missing_count }}</strong></article>
+                    <article><p>Missing percentage</p><strong>{{ analysis.missing_percentage|floatformat:2 }}%</strong></article>
+                    <article><p>Longest missing period</p><strong>{{ analysis.longest_missing_period }} <small>months</small></strong></article>
+                </div>
+
+                <p class="analysis-note">
+                    Missing timestamps detected: {{ analysis.missing_timestamp_count }}.
+                    Structurally unavailable ensemble members are not counted as missing measurements.
+                    {% if simulation %}The original {{ original_analysis.available_count }} measurements remain unchanged in memory.{% endif %}
+                </p>
+
+                {% if analysis.missing_periods %}
+                    <div class="periods-list">
+                        <strong>Missing periods</strong>
+                        <ul>
+                            {% for period in analysis.missing_periods %}
+                                <li>{{ period.start|date:'M Y' }} – {{ period.end|date:'M Y' }} ({{ period.length }} month{{ period.length|pluralize }})</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                {% endif %}
+
+                <form method="post" class="simulation-form">
+                    {% csrf_token %}
+                    <input type="hidden" name="action" value="simulate">
+                    <div class="form-heading">
+                        <div>
+                            <h3>Test with simulated gaps</h3>
+                            <p>Simulation affects only a temporary copy of this series.</p>
+                        </div>
+                        {% if simulation %}<a href="{% url 'reconstruction:dataset-explorer-alias' %}" class="reset-link">Reset to original</a>{% endif %}
+                    </div>
+
+                    {% if simulation_form.non_field_errors or simulation_error %}
+                        <div class="form-error" role="alert">{{ simulation_form.non_field_errors }}{{ simulation_error }}</div>
+                    {% endif %}
+                    <div class="form-grid">
+                        <label>
+                            <span>Simulation pattern</span>
+                            {{ simulation_form.mode }}
+                            {{ simulation_form.mode.errors }}
+                        </label>
+                        <label>
+                            <span>Missing percentage</span>
+                            {{ simulation_form.missing_percentage }}
+                            {{ simulation_form.missing_percentage.errors }}
+                        </label>
+                        <label>
+                            <span>Consecutive gap length</span>
+                            {{ simulation_form.gap_length }}
+                            {{ simulation_form.gap_length.errors }}
+                        </label>
+                        <button type="submit">Simulate Missing Data</button>
+                    </div>
+                </form>
+            </section>
+
+            {% if simulation %}
+                <section class="panel" aria-labelledby="reconstruction-title">
+                    <div class="section-heading">
+                        <div>
+                            <p class="label">Statistical reconstruction</p>
+                            <h2 id="reconstruction-title">Reconstruct Missing Data</h2>
+                        </div>
+                        {% if reconstruction %}<span class="reconstruction-badge">Completed</span>{% endif %}
+                    </div>
+                    <p class="analysis-note">
+                        Estimation uses only visible working values. Hidden originals are used afterward for accuracy evaluation only.
+                    </p>
+                    <p class="model-diagnostic">TimeGAN demo mode is illustrative only; live neural-model inference is not connected.</p>
+
+                    <form method="post" class="reconstruction-form">
+                        {% csrf_token %}
+                        {{ reconstruction_form.mode }}
+                        {{ reconstruction_form.missing_percentage }}
+                        {{ reconstruction_form.gap_length }}
+                        {{ reconstruction_form.seed }}
+                        {% if reconstruction_form.non_field_errors %}<div class="form-error">{{ reconstruction_form.non_field_errors }}</div>{% endif %}
+                        <label>
+                            <span>Reconstruction method</span>
+                            {{ reconstruction_form.reconstruction_method }}
+                            {{ reconstruction_form.reconstruction_method.errors }}
+                        </label>
+                        <label>
+                            <span>HMM hidden states</span>
+                            {{ reconstruction_form.hmm_states }}
+                            {{ reconstruction_form.hmm_states.errors }}
+                        </label>
+                        <div class="reconstruction-actions">
+                            <button type="submit" name="action" value="reconstruct">Reconstruct Missing Data</button>
+                            <button type="submit" name="action" value="compare" class="secondary-button">Compare All Methods</button>
+                        </div>
+                    </form>
+
+                    {% if reconstruction %}
+                        <div class="reconstruction-grid">
+                            <article><p>Successfully reconstructed</p><strong>{{ reconstruction.reconstructed_count }}</strong></article>
+                            <article><p>Unresolved missing</p><strong>{{ reconstruction.unresolved_count }}</strong></article>
+                            <article><p>Evaluated observations</p><strong>{{ metrics.evaluated_count }}</strong></article>
+                            <article><p>MAE</p><strong>{{ metrics.mae|floatformat:4|default:'—' }}</strong></article>
+                            <article><p>RMSE</p><strong>{{ metrics.rmse|floatformat:4|default:'—' }}</strong></article>
+                        </div>
+                        {% if reconstruction.diagnostic %}<p class="model-diagnostic">{{ reconstruction.diagnostic }}</p>{% endif %}
+                    {% endif %}
+                </section>
+            {% endif %}
+
+            {% if comparison %}
+                <section class="panel" aria-labelledby="comparison-title">
+                    <div class="section-heading">
+                        <div>
+                        <p class="label">Demonstration comparison</p>
+                            <h2 id="comparison-title">Model Comparison</h2>
+                        </div>
+                        <p>Identical mask and observations</p>
+                    </div>
+                    <div class="table-wrap comparison-table">
+                        <table>
+                            <thead><tr><th>Method</th><th>MAE</th><th>RMSE</th><th>Reconstructed</th><th>Unresolved</th><th>Coverage</th></tr></thead>
+                            <tbody>
+                                {% for item in comparison %}
+                                    <tr>
+                                        <td><strong>{{ item.label }}</strong>{% if item.failed %}<span class="failure-status">Fit failed</span>{% endif %}</td>
+                                        <td>{{ item.metrics.mae|floatformat:4|default:'—' }}</td>
+                                        <td>{{ item.metrics.rmse|floatformat:4|default:'—' }}</td>
+                                        <td>{{ item.result.reconstructed_count }}</td>
+                                        <td>{{ item.result.unresolved_count }}</td>
+                                        <td>{{ item.coverage|floatformat:1 }}%</td>
+                                    </tr>
+                                    {% if item.result.diagnostic %}<tr class="diagnostic-row"><td colspan="6">{{ item.result.diagnostic }}</td></tr>{% endif %}
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <p class="analysis-note">Metrics use only deliberately masked values that were successfully reconstructed. Coverage should be considered alongside error. TimeGAN demo estimates are illustrative and excluded from scientific benchmark conclusions.</p>
+                </section>
+
+                <section class="panel chart-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="label">Shared-mask comparison</p>
+                            <h2>All reconstruction methods</h2>
+                        </div>
+                        <p>Original shown for evaluation only</p>
+                    </div>
+                    <div class="chart-wrap"><canvas id="comparison-chart"></canvas></div>
+                </section>
+            {% endif %}
+
+            <section class="panel chart-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="label">Monthly series</p>
+                        <h2>{{ series.variable }} measurements{% if simulation %} with simulated gaps{% endif %}</h2>
+                    </div>
+                    <p>Standardized index value</p>
+                </div>
+                <div class="chart-wrap"><canvas id="time-series-chart"></canvas></div>
+            </section>
+
+            {% if reconstruction %}
+                <section class="panel chart-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="label">Reconstruction comparison</p>
+                            <h2>Original versus reconstructed series</h2>
+                        </div>
+                        <p>Generated estimates are highlighted</p>
+                    </div>
+                    <div class="chart-wrap"><canvas id="reconstruction-chart"></canvas></div>
+                </section>
+            {% endif %}
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="label">Source values</p>
+                        <h2>Observations</h2>
+                    </div>
+                        <p>{{ analysis.total_expected }} monthly records</p>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th scope="col">Timestamp (UTC)</th>
+                                <th scope="col">Working value</th>
+                                {% if simulation %}<th scope="col">Original value</th>{% endif %}
+                                {% if reconstruction %}<th scope="col">Reconstructed value</th><th scope="col">Method / status</th>{% endif %}
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if reconstruction %}
+                                {% for observation in reconstruction.observations %}
+                                    <tr{% if observation.reconstructed_value is not None %} class="reconstructed-row"{% elif observation.working_value is None %} class="missing-row"{% endif %}>
+                                        <td><time datetime="{{ observation.timestamp|date:'c' }}">{{ observation.timestamp|date:'Y-m-d H:i' }}</time></td>
+                                        <td>{% if observation.working_value is None %}<span class="missing">Simulated missing</span>{% else %}{{ observation.working_value|floatformat:6 }}{% endif %}</td>
+                                        <td>{{ observation.original_value|floatformat:6|default:'—' }}</td>
+                                        <td>{% if observation.reconstructed_value is not None %}<span class="generated-value">{{ observation.reconstructed_value|floatformat:6 }}</span>{% else %}—{% endif %}</td>
+                                        <td>
+                                            {% if observation.reconstruction_status == 'available' %}
+                                                Preserved original
+                                            {% elif observation.reconstruction_status == 'unresolved_boundary' %}
+                                                <span class="missing">Unresolved boundary</span>
+                                            {% elif observation.reconstruction_status == 'unresolved' %}
+                                                <span class="missing">Unresolved</span>
+                                            {% elif observation.reconstruction_status == 'hmm_unresolved' %}
+                                                <span class="missing">HMM unresolved</span>
+                                            {% elif observation.reconstruction_method == 'linear_fallback' %}
+                                                Seasonal → linear fallback
+                                            {% elif observation.reconstruction_method == 'seasonal' %}
+                                                Seasonal mean
+                                            {% elif observation.reconstruction_method == 'hmm' %}
+                                                Gaussian HMM
+                                            {% elif observation.reconstruction_method == 'timegan_demo' %}
+                                                TimeGAN demo estimate
+                                            {% else %}
+                                                Linear interpolation
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                {% for observation in analysis.observations %}
+                                    <tr{% if observation.is_missing %} class="missing-row"{% endif %}>
+                                    <td><time datetime="{{ observation.timestamp|date:'c' }}">{{ observation.timestamp|date:'Y-m-d H:i' }}</time></td>
+                                    <td>
+                                        {% if observation.value is None %}
+                                            <span class="missing">{% if observation.is_simulated_missing %}Simulated missing{% elif observation.is_missing_timestamp %}Missing timestamp{% else %}Missing{% endif %}</span>
+                                        {% else %}
+                                            {{ observation.value|floatformat:6 }}
+                                        {% endif %}
+                                    </td>
+                                    {% if simulation %}<td>{{ observation.original_value|floatformat:6|default:'—' }}</td>{% endif %}
+                                    </tr>
+                                {% endfor %}
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            {{ chart_data|json_script:'chart-data' }}
+            {% if reconstruction %}{{ reconstruction_chart_data|json_script:'reconstruction-chart-data' }}{% endif %}
+            {% if comparison %}{{ comparison_chart_data|json_script:'comparison-chart-data' }}{% endif %}
+            <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+            <script>
+                const series = JSON.parse(document.getElementById('chart-data').textContent);
+                new Chart(document.getElementById('time-series-chart'), {
+                    type: 'line',
+                    data: {
+                        labels: series.labels,
+                        datasets: [{
+                            label: '{{ series.variable|escapejs }}',
+                            data: series.values,
+                            borderColor: '#147d64',
+                            backgroundColor: 'rgba(20, 125, 100, 0.10)',
+                            borderWidth: 2,
+                            pointRadius: 2,
+                            pointHoverRadius: 5,
+                            fill: true,
+                            spanGaps: false,
+                            tension: 0.2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        interaction: {intersect: false, mode: 'index'},
+                        scales: {
+                            x: {ticks: {maxTicksLimit: 12}},
+                            y: {title: {display: true, text: 'SPEI1'}}
+                        },
+                        plugins: {legend: {display: false}}
+                    }
+                });
+
+                {% if reconstruction %}
+                    const comparison = JSON.parse(document.getElementById('reconstruction-chart-data').textContent);
+                    new Chart(document.getElementById('reconstruction-chart'), {
+                        type: 'line',
+                        data: {
+                            labels: comparison.labels,
+                            datasets: [
+                                {
+                                    label: 'Original',
+                                    data: comparison.original,
+                                    borderColor: '#7b8c87',
+                                    borderWidth: 2,
+                                    pointRadius: 1,
+                                    tension: 0.2
+                                },
+                                {
+                                    label: 'Completed series',
+                                    data: comparison.completed,
+                                    borderColor: '#147d64',
+                                    borderWidth: 2,
+                                    pointRadius: 1,
+                                    tension: 0.2
+                                },
+                                {
+                                    label: 'Generated estimates',
+                                    data: comparison.generated,
+                                    showLine: false,
+                                    pointRadius: 5,
+                                    pointBackgroundColor: '#d07a16',
+                                    pointBorderColor: '#ffffff',
+                                    pointBorderWidth: 2
+                                }
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: {intersect: false, mode: 'index'},
+                            scales: {x: {ticks: {maxTicksLimit: 12}}}
+                        }
+                    });
+                {% endif %}
+
+                {% if comparison %}
+                    const allMethods = JSON.parse(document.getElementById('comparison-chart-data').textContent);
+                    new Chart(document.getElementById('comparison-chart'), {
+                        type: 'line',
+                        data: {
+                            labels: allMethods.labels,
+                            datasets: [
+                                {label: 'Original (evaluation only)', data: allMethods.original, borderColor: '#7b8c87', borderWidth: 2, pointRadius: 0},
+                                {label: 'Masked observations', data: allMethods.masked, borderColor: '#d07a16', borderWidth: 2, pointRadius: 2, spanGaps: false},
+                                {label: 'Linear', data: allMethods.linear, borderColor: '#147d64', borderWidth: 2, pointRadius: 0},
+                                {label: 'Seasonal', data: allMethods.seasonal, borderColor: '#4552a3', borderWidth: 2, pointRadius: 0},
+                                {label: 'Gaussian HMM', data: allMethods.hmm, borderColor: '#a43e78', borderWidth: 2, pointRadius: 0},
+                                {label: 'TimeGAN (demo mode)', data: allMethods.timegan_demo, borderColor: '#d05a7a', borderWidth: 2, pointRadius: 0, borderDash: [6, 4]}
+                            ]
+                        },
+                        options: {
+                            responsive: true,
+                            maintainAspectRatio: false,
+                            interaction: {intersect: false, mode: 'index'},
+                            scales: {x: {ticks: {maxTicksLimit: 12}}}
+                        }
+                    });
+                {% endif %}
+            </script>
+        {% endif %}
+    </main>
+</body>
+</html>

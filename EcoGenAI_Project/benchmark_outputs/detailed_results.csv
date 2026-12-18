@@ -1,0 +1,241 @@
+scenario,scenario_label,seed,method,method_label,missing_count,mask_indices,gap_start_index,mae,rmse,evaluated_count,reconstructed_count,unresolved_count,coverage_percentage,model_failed,diagnostic
+random_10,Random 10%,1001,linear,Linear,7,4;23;31;32;34;46;48,,1.4526857195659992,1.7276779159549853,7,7,0,100.0,False,
+random_10,Random 10%,1001,seasonal,Seasonal,7,4;23;31;32;34;46;48,,0.8777923366291149,1.1761341068201507,7,7,0,100.0,False,
+random_10,Random 10%,1001,hmm,Gaussian HMM,7,4;23;31;32;34;46;48,,0.9713156051387626,1.1806608191016537,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 7 segment(s) supplied to training.
+random_10,Random 10%,1002,linear,Linear,7,3;5;6;14;15;51;60,,0.48852295875010204,0.6016646455635754,7,7,0,100.0,False,
+random_10,Random 10%,1002,seasonal,Seasonal,7,3;5;6;14;15;51;60,,1.3590409123585119,1.5521929303777542,7,7,0,100.0,False,
+random_10,Random 10%,1002,hmm,Gaussian HMM,7,3;5;6;14;15;51;60,,0.8860643202647946,0.9977763142643292,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 6 segment(s) supplied to training.
+random_10,Random 10%,1003,linear,Linear,7,4;21;42;46;50;52;58,,0.8473447907405369,0.9626532156226867,7,7,0,100.0,False,
+random_10,Random 10%,1003,seasonal,Seasonal,7,4;21;42;46;50;52;58,,0.6687211455179838,0.8187680242506018,7,7,0,100.0,False,
+random_10,Random 10%,1003,hmm,Gaussian HMM,7,4;21;42;46;50;52;58,,0.5701358188934077,0.6928079019354219,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1004,linear,Linear,7,7;13;16;24;50;52;62,,0.7865603895349305,1.010868121467874,7,7,0,100.0,False,
+random_10,Random 10%,1004,seasonal,Seasonal,7,7;13;16;24;50;52;62,,0.8966343764676715,1.1560368041838525,7,7,0,100.0,False,
+random_10,Random 10%,1004,hmm,Gaussian HMM,7,7;13;16;24;50;52;62,,0.782438951843602,1.0219166731933536,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1005,linear,Linear,7,0;12;13;16;19;27;50,,1.1912541761183897,1.3625032542963942,6,6,1,85.71428571428571,False,
+random_10,Random 10%,1005,seasonal,Seasonal,7,0;12;13;16;19;27;50,,0.9250516622677584,1.2328764219434665,7,7,0,100.0,False,
+random_10,Random 10%,1005,hmm,Gaussian HMM,7,0;12;13;16;19;27;50,,0.7503724630801614,1.013764672484227,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 6 segment(s) supplied to training.
+random_10,Random 10%,1006,linear,Linear,7,12;32;38;39;44;54;61,,1.0959073592154056,1.266947868265375,7,7,0,100.0,False,
+random_10,Random 10%,1006,seasonal,Seasonal,7,12;32;38;39;44;54;61,,0.8529133619275943,0.956527113895161,7,7,0,100.0,False,
+random_10,Random 10%,1006,hmm,Gaussian HMM,7,12;32;38;39;44;54;61,,0.8643907550240727,0.9806405997038644,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 7 segment(s) supplied to training.
+random_10,Random 10%,1007,linear,Linear,7,3;10;11;18;39;49;61,,1.1790486905056814,1.3569242878930934,7,7,0,100.0,False,
+random_10,Random 10%,1007,seasonal,Seasonal,7,3;10;11;18;39;49;61,,1.0423316337152184,1.4352341275629013,7,7,0,100.0,False,
+random_10,Random 10%,1007,hmm,Gaussian HMM,7,3;10;11;18;39;49;61,,0.8331573823823156,1.1868951328102355,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 7 segment(s) supplied to training.
+random_10,Random 10%,1008,linear,Linear,7,15;21;43;46;50;54;57,,0.7457540516391451,1.0273175881297032,7,7,0,100.0,False,
+random_10,Random 10%,1008,seasonal,Seasonal,7,15;21;43;46;50;54;57,,1.132255508681558,1.388674016250789,7,7,0,100.0,False,
+random_10,Random 10%,1008,hmm,Gaussian HMM,7,15;21;43;46;50;54;57,,0.942131634934495,1.0466146703597756,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1009,linear,Linear,7,2;14;19;47;57;60;62,,0.6755078436487986,0.7175225522153292,7,7,0,100.0,False,
+random_10,Random 10%,1009,seasonal,Seasonal,7,2;14;19;47;57;60;62,,0.5191906605219611,0.6741926999579534,7,7,0,100.0,False,
+random_10,Random 10%,1009,hmm,Gaussian HMM,7,2;14;19;47;57;60;62,,0.488836416858849,0.5476584685823488,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1010,linear,Linear,7,18;19;20;32;44;56;60,,0.7994061210926724,0.9547931904731659,7,7,0,100.0,False,
+random_10,Random 10%,1010,seasonal,Seasonal,7,18;19;20;32;44;56;60,,0.8506257285769525,1.272114452745972,7,7,0,100.0,False,
+random_10,Random 10%,1010,hmm,Gaussian HMM,7,18;19;20;32;44;56;60,,0.9448583048708604,1.248923105433717,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 6 segment(s) supplied to training.
+random_10,Random 10%,1011,linear,Linear,7,20;28;34;37;50;55;60,,0.9476111168891672,1.2942048237351915,7,7,0,100.0,False,
+random_10,Random 10%,1011,seasonal,Seasonal,7,20;28;34;37;50;55;60,,1.1228203073207188,1.7387519746721982,7,7,0,100.0,False,
+random_10,Random 10%,1011,hmm,Gaussian HMM,7,20;28;34;37;50;55;60,,1.1302760052911922,1.6252354639977968,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1012,linear,Linear,7,0;2;11;21;28;37;43,,1.3553572323391307,1.6581325237552609,6,6,1,85.71428571428571,False,
+random_10,Random 10%,1012,seasonal,Seasonal,7,0;2;11;21;28;37;43,,1.257564083880519,1.959931948853463,7,7,0,100.0,False,
+random_10,Random 10%,1012,hmm,Gaussian HMM,7,0;2;11;21;28;37;43,,1.1113797506785161,1.627892486415807,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 7 segment(s) supplied to training.
+random_10,Random 10%,1013,linear,Linear,7,1;7;17;22;25;30;53,,1.2608121982156766,1.3505595409876157,7,7,0,100.0,False,
+random_10,Random 10%,1013,seasonal,Seasonal,7,1;7;17;22;25;30;53,,1.012196112481727,1.1269245416328886,7,7,0,100.0,False,
+random_10,Random 10%,1013,hmm,Gaussian HMM,7,1;7;17;22;25;30;53,,1.1377518855267017,1.1859320057897098,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1014,linear,Linear,7,4;5;7;32;37;47;55,,0.7406595265140415,0.815774242471596,7,7,0,100.0,False,
+random_10,Random 10%,1014,seasonal,Seasonal,7,4;5;7;32;37;47;55,,0.46888926534201925,0.6542416790927833,7,7,0,100.0,False,
+random_10,Random 10%,1014,hmm,Gaussian HMM,7,4;5;7;32;37;47;55,,0.6922590239525072,0.8688542891226121,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 7 segment(s) supplied to training.
+random_10,Random 10%,1015,linear,Linear,7,5;8;22;37;45;48;58,,1.2247977120640567,1.3368824565970316,7,7,0,100.0,False,
+random_10,Random 10%,1015,seasonal,Seasonal,7,5;8;22;37;45;48;58,,0.9187059666321077,1.092161331449637,7,7,0,100.0,False,
+random_10,Random 10%,1015,hmm,Gaussian HMM,7,5;8;22;37;45;48;58,,0.8427180803837098,0.9961582388122973,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1016,linear,Linear,7,34;38;41;43;48;58;64,,0.9080005440650772,1.196474430075114,7,7,0,100.0,False,
+random_10,Random 10%,1016,seasonal,Seasonal,7,34;38;41;43;48;58;64,,1.1132843885093602,1.4077547090535596,7,7,0,100.0,False,
+random_10,Random 10%,1016,hmm,Gaussian HMM,7,34;38;41;43;48;58;64,,0.9340475637718298,1.1142209259509515,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1017,linear,Linear,7,5;11;15;34;43;53;65,,0.7081507136261888,0.9795021324772166,7,7,0,100.0,False,
+random_10,Random 10%,1017,seasonal,Seasonal,7,5;11;15;34;43;53;65,,1.3328769347008833,1.523344969987357,7,7,0,100.0,False,
+random_10,Random 10%,1017,hmm,Gaussian HMM,7,5;11;15;34;43;53;65,,1.0282573692179129,1.1442104358047176,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1018,linear,Linear,7,6;33;40;48;51;59;63,,1.0753725226247741,1.197129622484733,7,7,0,100.0,False,
+random_10,Random 10%,1018,seasonal,Seasonal,7,6;33;40;48;51;59;63,,1.3358742991920844,1.4555530009074762,7,7,0,100.0,False,
+random_10,Random 10%,1018,hmm,Gaussian HMM,7,6;33;40;48;51;59;63,,1.1146697875490956,1.223515526082676,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1019,linear,Linear,7,11;18;20;37;47;56;64,,0.838044016272888,1.0403911856976678,7,7,0,100.0,False,
+random_10,Random 10%,1019,seasonal,Seasonal,7,11;18;20;37;47;56;64,,0.7303290068122413,1.2532520597967778,7,7,0,100.0,False,
+random_10,Random 10%,1019,hmm,Gaussian HMM,7,11;18;20;37;47;56;64,,0.7887813750035264,1.122638270891909,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_10,Random 10%,1020,linear,Linear,7,13;15;37;40;52;57;59,,0.7040616846965376,0.8695913416411692,7,7,0,100.0,False,
+random_10,Random 10%,1020,seasonal,Seasonal,7,13;15;37;40;52;57;59,,0.7861324837554852,1.028280842448963,7,7,0,100.0,False,
+random_10,Random 10%,1020,hmm,Gaussian HMM,7,13;15;37;40;52;57;59,,0.7289261426904614,0.8391933975861373,7,7,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_20,Random 20%,1001,linear,Linear,13,6;8;11;19;25;32;43;46;51;54;56;59;63,,0.9006086025416611,1.0631408538184257,13,13,0,100.0,False,
+random_20,Random 20%,1001,seasonal,Seasonal,13,6;8;11;19;25;32;43;46;51;54;56;59;63,,0.8581830336407196,1.1306287963271062,13,13,0,100.0,False,
+random_20,Random 20%,1001,hmm,Gaussian HMM,13,6;8;11;19;25;32;43;46;51;54;56;59;63,,0.7918548764196032,0.9441174229684071,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 14 segment(s) supplied to training.
+random_20,Random 20%,1002,linear,Linear,13,9;12;14;29;33;34;36;38;43;47;50;52;62,,1.0843448413064336,1.2946778422162273,13,13,0,100.0,False,
+random_20,Random 20%,1002,seasonal,Seasonal,13,9;12;14;29;33;34;36;38;43;47;50;52;62,,1.0258189815361647,1.2961963736404447,13,13,0,100.0,False,
+random_20,Random 20%,1002,hmm,Gaussian HMM,13,9;12;14;29;33;34;36;38;43;47;50;52;62,,0.9565220404467951,1.115135320883245,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 13 segment(s) supplied to training.
+random_20,Random 20%,1003,linear,Linear,13,8;9;11;17;30;31;39;40;41;47;49;52;64,,0.9031341125317781,1.0095683842530978,13,13,0,100.0,False,
+random_20,Random 20%,1003,seasonal,Seasonal,13,8;9;11;17;30;31;39;40;41;47;49;52;64,,0.95276462398827,1.1223083237843154,13,13,0,100.0,False,
+random_20,Random 20%,1003,hmm,Gaussian HMM,13,8;9;11;17;30;31;39;40;41;47;49;52;64,,0.7389956018680024,0.9459003607339806,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 10 segment(s) supplied to training.
+random_20,Random 20%,1004,linear,Linear,13,2;12;14;15;27;32;37;38;42;44;52;61;62,,0.9571043691559805,1.1217587072086777,13,13,0,100.0,False,
+random_20,Random 20%,1004,seasonal,Seasonal,13,2;12;14;15;27;32;37;38;42;44;52;61;62,,0.7323134802866416,0.943753759492708,13,13,0,100.0,False,
+random_20,Random 20%,1004,hmm,Gaussian HMM,13,2;12;14;15;27;32;37;38;42;44;52;61;62,,0.7573510759435206,0.8802703759334186,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 11 segment(s) supplied to training.
+random_20,Random 20%,1005,linear,Linear,13,8;14;18;21;26;31;37;42;43;49;51;57;64,,1.2107813738462956,1.346189913314647,13,13,0,100.0,False,
+random_20,Random 20%,1005,seasonal,Seasonal,13,8;14;18;21;26;31;37;42;43;49;51;57;64,,1.2006482472114484,1.3997560898395074,13,13,0,100.0,False,
+random_20,Random 20%,1005,hmm,Gaussian HMM,13,8;14;18;21;26;31;37;42;43;49;51;57;64,,1.1757302468194024,1.4158220537690465,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 13 segment(s) supplied to training.
+random_20,Random 20%,1006,linear,Linear,13,5;7;9;15;16;28;34;35;36;38;42;55;60,,1.0587120627108555,1.3191377943729765,13,13,0,100.0,False,
+random_20,Random 20%,1006,seasonal,Seasonal,13,5;7;9;15;16;28;34;35;36;38;42;55;60,,1.1541865126817745,1.4946134146443149,13,13,0,100.0,False,
+random_20,Random 20%,1006,hmm,Gaussian HMM,13,5;7;9;15;16;28;34;35;36;38;42;55;60,,1.1072617253997263,1.4601647854690116,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 11 segment(s) supplied to training.
+random_20,Random 20%,1007,linear,Linear,13,5;7;16;24;25;33;42;43;46;49;54;63;65,,1.0553047149342436,1.195365221241574,13,13,0,100.0,False,
+random_20,Random 20%,1007,seasonal,Seasonal,13,5;7;16;24;25;33;42;43;46;49;54;63;65,,1.2112940154693406,1.4250852946933839,13,13,0,100.0,False,
+random_20,Random 20%,1007,hmm,Gaussian HMM,13,5;7;16;24;25;33;42;43;46;49;54;63;65,,1.056650868694772,1.1694355193762256,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 12 segment(s) supplied to training.
+random_20,Random 20%,1008,linear,Linear,13,0;1;6;17;18;31;34;42;43;49;51;63;66,,1.591988069110488,1.8269007332941705,10,10,3,76.92307692307693,False,
+random_20,Random 20%,1008,seasonal,Seasonal,13,0;1;6;17;18;31;34;42;43;49;51;63;66,,1.3001363262567565,1.4363142663351443,13,13,0,100.0,False,
+random_20,Random 20%,1008,hmm,Gaussian HMM,13,0;1;6;17;18;31;34;42;43;49;51;63;66,,1.2729017456910667,1.407780280117279,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 9 segment(s) supplied to training.
+random_20,Random 20%,1009,linear,Linear,13,1;3;5;6;13;18;26;31;33;34;37;45;63,,1.1572630623580409,1.3446543430867786,13,13,0,100.0,False,
+random_20,Random 20%,1009,seasonal,Seasonal,13,1;3;5;6;13;18;26;31;33;34;37;45;63,,1.0241960398443262,1.3248199194861656,13,13,0,100.0,False,
+random_20,Random 20%,1009,hmm,Gaussian HMM,13,1;3;5;6;13;18;26;31;33;34;37;45;63,,1.0257361626017434,1.2227301579517362,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 12 segment(s) supplied to training.
+random_20,Random 20%,1010,linear,Linear,13,0;1;3;12;13;14;15;21;25;27;39;41;66,,0.8696837165792989,1.120562373655874,10,10,3,76.92307692307693,False,
+random_20,Random 20%,1010,seasonal,Seasonal,13,0;1;3;12;13;14;15;21;25;27;39;41;66,,0.8829918486023639,1.0317643438902486,13,13,0,100.0,False,
+random_20,Random 20%,1010,hmm,Gaussian HMM,13,0;1;3;12;13;14;15;21;25;27;39;41;66,,0.96966937561546,1.0794342616260222,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 8 segment(s) supplied to training.
+random_20,Random 20%,1011,linear,Linear,13,4;7;9;15;20;23;39;50;51;55;56;57;63,,0.7529128600826451,0.9066786782028926,13,13,0,100.0,False,
+random_20,Random 20%,1011,seasonal,Seasonal,13,4;7;9;15;20;23;39;50;51;55;56;57;63,,0.764215614800405,0.9454045279740245,13,13,0,100.0,False,
+random_20,Random 20%,1011,hmm,Gaussian HMM,13,4;7;9;15;20;23;39;50;51;55;56;57;63,,0.9436579352024062,1.0989703350577316,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 11 segment(s) supplied to training.
+random_20,Random 20%,1012,linear,Linear,13,1;8;9;14;15;26;30;36;49;52;59;61;63,,1.0372360408374637,1.184452777329739,13,13,0,100.0,False,
+random_20,Random 20%,1012,seasonal,Seasonal,13,1;8;9;14;15;26;30;36;49;52;59;61;63,,0.9011752716747932,0.9959645078794931,13,13,0,100.0,False,
+random_20,Random 20%,1012,hmm,Gaussian HMM,13,1;8;9;14;15;26;30;36;49;52;59;61;63,,0.8879721126146776,0.9786044491941424,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 12 segment(s) supplied to training.
+random_20,Random 20%,1013,linear,Linear,13,3;5;17;18;25;26;33;45;51;52;56;58;66,,1.121987586898638,1.4555551997536442,12,12,1,92.3076923076923,False,
+random_20,Random 20%,1013,seasonal,Seasonal,13,3;5;17;18;25;26;33;45;51;52;56;58;66,,0.9989328885337592,1.2653609712821576,13,13,0,100.0,False,
+random_20,Random 20%,1013,hmm,Gaussian HMM,13,3;5;17;18;25;26;33;45;51;52;56;58;66,,0.9347635787524352,1.1473583961811769,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 10 segment(s) supplied to training.
+random_20,Random 20%,1014,linear,Linear,13,8;11;14;15;20;26;35;49;50;58;59;62;63,,0.9258428426468892,1.1276000621468913,13,13,0,100.0,False,
+random_20,Random 20%,1014,seasonal,Seasonal,13,8;11;14;15;20;26;35;49;50;58;59;62;63,,0.8023034936509489,0.9169752641497979,13,13,0,100.0,False,
+random_20,Random 20%,1014,hmm,Gaussian HMM,13,8;11;14;15;20;26;35;49;50;58;59;62;63,,0.8656467794517424,1.0514980396471103,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 10 segment(s) supplied to training.
+random_20,Random 20%,1015,linear,Linear,13,2;6;9;12;23;27;40;41;49;51;53;60;66,,0.9618508583214004,1.0755677368116165,12,12,1,92.3076923076923,False,
+random_20,Random 20%,1015,seasonal,Seasonal,13,2;6;9;12;23;27;40;41;49;51;53;60;66,,0.9753168546183678,1.1236422274845304,13,13,0,100.0,False,
+random_20,Random 20%,1015,hmm,Gaussian HMM,13,2;6;9;12;23;27;40;41;49;51;53;60;66,,0.8017232992195152,0.9525073381754601,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 12 segment(s) supplied to training.
+random_20,Random 20%,1016,linear,Linear,13,5;8;11;17;20;25;26;30;45;51;58;59;61,,0.8984999590839392,1.0258279270043784,13,13,0,100.0,False,
+random_20,Random 20%,1016,seasonal,Seasonal,13,5;8;11;17;20;25;26;30;45;51;58;59;61,,0.881451039324464,0.9965008464271387,13,13,0,100.0,False,
+random_20,Random 20%,1016,hmm,Gaussian HMM,13,5;8;11;17;20;25;26;30;45;51;58;59;61,,0.8193998367592885,0.899609060357198,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 12 segment(s) supplied to training.
+random_20,Random 20%,1017,linear,Linear,13,11;13;17;20;24;31;35;40;41;46;57;62;66,,0.7790623110083538,0.9540933790323783,12,12,1,92.3076923076923,False,
+random_20,Random 20%,1017,seasonal,Seasonal,13,11;13;17;20;24;31;35;40;41;46;57;62;66,,0.8518895568028805,1.0337544011088446,13,13,0,100.0,False,
+random_20,Random 20%,1017,hmm,Gaussian HMM,13,11;13;17;20;24;31;35;40;41;46;57;62;66,,0.9963545968043183,1.1416422871229122,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 12 segment(s) supplied to training.
+random_20,Random 20%,1018,linear,Linear,13,1;15;17;20;21;30;32;43;44;49;51;52;56,,1.1500285477075844,1.3318414487910295,13,13,0,100.0,False,
+random_20,Random 20%,1018,seasonal,Seasonal,13,1;15;17;20;21;30;32;43;44;49;51;52;56,,1.2859811093124331,1.4705866313170095,13,13,0,100.0,False,
+random_20,Random 20%,1018,hmm,Gaussian HMM,13,1;15;17;20;21;30;32;43;44;49;51;52;56,,0.9455342148463868,1.0520962568548502,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 11 segment(s) supplied to training.
+random_20,Random 20%,1019,linear,Linear,13,2;3;13;18;22;28;33;36;37;38;46;56;58,,0.9893249161935908,1.2879587072361163,13,13,0,100.0,False,
+random_20,Random 20%,1019,seasonal,Seasonal,13,2;3;13;18;22;28;33;36;37;38;46;56;58,,1.0014235091456523,1.5997448156386607,13,13,0,100.0,False,
+random_20,Random 20%,1019,hmm,Gaussian HMM,13,2;3;13;18;22;28;33;36;37;38;46;56;58,,1.1861270777139963,1.6897331739161576,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 11 segment(s) supplied to training.
+random_20,Random 20%,1020,linear,Linear,13,18;25;30;31;33;34;35;39;42;47;58;60;65,,1.173544017482444,1.3010678511672398,13,13,0,100.0,False,
+random_20,Random 20%,1020,seasonal,Seasonal,13,18;25;30;31;33;34;35;39;42;47;58;60;65,,1.0690294094162822,1.4243423874284034,13,13,0,100.0,False,
+random_20,Random 20%,1020,hmm,Gaussian HMM,13,18;25;30;31;33;34;35;39;42;47;58;60;65,,1.0351339444238994,1.2481857321083523,13,13,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 11 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,102,linear,Linear,6,0;1;2;3;4;5,0,,,0,0,6,0.0,True,
+consecutive_6,Consecutive 6 months,102,seasonal,Seasonal,6,0;1;2;3;4;5,0,0.37052844969898824,0.4696799481587418,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,102,hmm,Gaussian HMM,6,0;1;2;3;4;5,0,0.5007701023238492,0.6620521682155285,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 1 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,8,linear,Linear,6,3;4;5;6;7;8,3,0.5554662918571907,0.6572978548603804,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,8,seasonal,Seasonal,6,3;4;5;6;7;8,3,0.704746636438565,0.8290883094177687,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,8,hmm,Gaussian HMM,6,3;4;5;6;7;8,3,0.6284932240116886,0.8099269242284505,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,156,linear,Linear,6,6;7;8;9;10;11,6,0.830786008259936,0.9701050118352815,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,156,seasonal,Seasonal,6,6;7;8;9;10;11,6,0.8664731400557003,0.9814031404441669,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,156,hmm,Gaussian HMM,6,6;7;8;9;10;11,6,0.6244051676377405,0.735167569456825,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,13,linear,Linear,6,10;11;12;13;14;15,10,1.046865294259973,1.3659822817754914,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,13,seasonal,Seasonal,6,10;11;12;13;14;15,10,1.169899232446561,1.3391279387864925,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,13,hmm,Gaussian HMM,6,10;11;12;13;14;15,10,0.8062587716546461,0.9854382791901964,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,34,linear,Linear,6,13;14;15;16;17;18,13,1.9563347285730497,2.0473739299738596,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,34,seasonal,Seasonal,6,13;14;15;16;17;18,13,1.8528265074691121,2.0257216988092703,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,34,hmm,Gaussian HMM,6,13;14;15;16;17;18,13,1.3911669392870107,1.5895893772636565,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,84,linear,Linear,6,16;17;18;19;20;21,16,1.6895204675743536,1.847831155333395,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,84,seasonal,Seasonal,6,16;17;18;19;20;21,16,1.605408955941258,1.8866585321810205,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,84,hmm,Gaussian HMM,6,16;17;18;19;20;21,16,1.4009273725420368,1.578197816530483,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,24,linear,Linear,6,19;20;21;22;23;24,19,1.4309710169291803,1.8374348936699416,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,24,seasonal,Seasonal,6,19;20;21;22;23;24,19,0.6699963585913871,0.8133902951464437,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,24,hmm,Gaussian HMM,6,19;20;21;22;23;24,19,0.8007798541771152,0.9587885755555923,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,19,linear,Linear,6,22;23;24;25;26;27,22,1.5286541577869854,1.726121787872194,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,19,seasonal,Seasonal,6,22;23;24;25;26;27,22,0.7006175535474756,0.8258186309761,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,19,hmm,Gaussian HMM,6,22;23;24;25;26;27,22,0.8237610002686947,0.9954548877491594,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,27,linear,Linear,6,26;27;28;29;30;31,26,2.189450387535397,2.4824790427936465,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,27,seasonal,Seasonal,6,26;27;28;29;30;31,26,1.80556150544178,2.138607694971213,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,27,hmm,Gaussian HMM,6,26;27;28;29;30;31,26,1.6751257513796984,1.955407539494086,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,2,linear,Linear,6,29;30;31;32;33;34,29,1.9116509365647365,2.2511755258275032,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,2,seasonal,Seasonal,6,29;30;31;32;33;34,29,1.3368067657164315,1.3834978524814274,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,2,hmm,Gaussian HMM,6,29;30;31;32;33;34,29,1.2910146708301962,1.3119504494114815,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,51,linear,Linear,6,32;33;34;35;36;37,32,1.1963344005845915,1.4672978531211558,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,51,seasonal,Seasonal,6,32;33;34;35;36;37,32,0.8066101964004012,0.9476148759648049,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,51,hmm,Gaussian HMM,6,32;33;34;35;36;37,32,0.8517496602042104,0.9920340038213539,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,72,linear,Linear,6,35;36;37;38;39;40,35,0.7529708848310496,0.8791434897401769,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,72,seasonal,Seasonal,6,35;36;37;38;39;40,35,0.7621717824243327,0.9274844744886431,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,72,hmm,Gaussian HMM,6,35;36;37;38;39;40,35,0.709052292202231,0.7856804158248256,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,60,linear,Linear,6,39;40;41;42;43;44,39,1.117254004624909,1.2164664337057558,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,60,seasonal,Seasonal,6,39;40;41;42;43;44,39,1.3951166031500548,1.5460991664990122,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,60,hmm,Gaussian HMM,6,39;40;41;42;43;44,39,1.075690828965196,1.1705357399186704,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,54,linear,Linear,6,42;43;44;45;46;47,42,1.4316991539765027,1.6968088791317897,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,54,seasonal,Seasonal,6,42;43;44;45;46;47,42,0.9442305887878438,1.2956792889004078,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,54,hmm,Gaussian HMM,6,42;43;44;45;46;47,42,0.7867151946684103,1.0141113427552653,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,98,linear,Linear,6,45;46;47;48;49;50,45,0.8126222884733664,0.8445553898183393,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,98,seasonal,Seasonal,6,45;46;47;48;49;50,45,0.8226573479317878,1.0726882673184552,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,98,hmm,Gaussian HMM,6,45;46;47;48;49;50,45,0.662015118527491,0.8099767916826532,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,33,linear,Linear,6,48;49;50;51;52;53,48,0.7335226219553347,0.9046954428611492,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,33,seasonal,Seasonal,6,48;49;50;51;52;53,48,1.062155935406854,1.2370839338543596,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,33,hmm,Gaussian HMM,6,48;49;50;51;52;53,48,0.842593683054258,1.003599485055714,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,196,linear,Linear,6,51;52;53;54;55;56,51,0.700207694020655,0.7114224018632695,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,196,seasonal,Seasonal,6,51;52;53;54;55;56,51,0.6010554824201781,0.7926876506876979,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,196,hmm,Gaussian HMM,6,51;52;53;54;55;56,51,0.6264429676345854,0.699012835504326,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,17,linear,Linear,6,55;56;57;58;59;60,55,1.0018777684200502,1.0889251870153613,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,17,seasonal,Seasonal,6,55;56;57;58;59;60,55,0.40596413348886556,0.4864059029359168,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,17,hmm,Gaussian HMM,6,55;56;57;58;59;60,55,0.35584399694698593,0.4067693468298669,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,15,linear,Linear,6,58;59;60;61;62;63,58,0.694695951866299,0.8816396782821071,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,15,seasonal,Seasonal,6,58;59;60;61;62;63,58,0.7358870412178207,0.8792097250155146,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,15,hmm,Gaussian HMM,6,58;59;60;61;62;63,58,0.9248341601015584,1.0432893170942679,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_6,Consecutive 6 months,49,linear,Linear,6,61;62;63;64;65;66,61,,,0,0,6,0.0,True,
+consecutive_6,Consecutive 6 months,49,seasonal,Seasonal,6,61;62;63;64;65;66,61,0.9425308067840641,1.0685256138620947,6,6,0,100.0,False,
+consecutive_6,Consecutive 6 months,49,hmm,Gaussian HMM,6,61;62;63;64;65;66,61,0.9256129853789313,1.0275902097665564,6,6,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 1 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,94,linear,Linear,12,0;1;2;3;4;5;6;7;8;9;10;11,0,,,0,0,12,0.0,True,
+consecutive_12,Consecutive 12 months,94,seasonal,Seasonal,12,0;1;2;3;4;5;6;7;8;9;10;11,0,0.6185007948773443,0.7693345753883909,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,94,hmm,Gaussian HMM,12,0;1;2;3;4;5;6;7;8;9;10;11,0,0.5592992457428684,0.712850600087536,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 1 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,60,linear,Linear,12,3;4;5;6;7;8;9;10;11;12;13;14,3,0.7702405280376804,1.0466467119732195,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,60,seasonal,Seasonal,12,3;4;5;6;7;8;9;10;11;12;13;14,3,0.8291147634939078,0.9890397280544981,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,60,hmm,Gaussian HMM,12,3;4;5;6;7;8;9;10;11;12;13;14,3,0.65142572816169,0.8267441514140104,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,32,linear,Linear,12,6;7;8;9;10;11;12;13;14;15;16;17,6,1.3918534061608916,1.8114744132318976,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,32,seasonal,Seasonal,12,6;7;8;9;10;11;12;13;14;15;16;17,6,1.2428119422395756,1.403175041306292,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,32,hmm,Gaussian HMM,12,6;7;8;9;10;11;12;13;14;15;16;17,6,0.9219290958381117,1.0842106329770118,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,69,linear,Linear,12,9;10;11;12;13;14;15;16;17;18;19;20,9,1.0570756845904348,1.3752279821125108,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,69,seasonal,Seasonal,12,9;10;11;12;13;14;15;16;17;18;19;20,9,1.335185871612089,1.6075965654184632,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,69,hmm,Gaussian HMM,12,9;10;11;12;13;14;15;16;17;18;19;20,9,1.0637751137831228,1.2915198804594692,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,158,linear,Linear,12,12;13;14;15;16;17;18;19;20;21;22;23,12,1.2040542024684255,1.3880067131778395,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,158,seasonal,Seasonal,12,12;13;14;15;16;17;18;19;20;21;22;23,12,1.362112111621717,1.6143701846659424,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,158,hmm,Gaussian HMM,12,12;13;14;15;16;17;18;19;20;21;22;23,12,1.1735908603809573,1.3812812360068532,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,59,linear,Linear,12,14;15;16;17;18;19;20;21;22;23;24;25,14,1.4415834405495644,1.5434751723713227,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,59,seasonal,Seasonal,12,14;15;16;17;18;19;20;21;22;23;24;25,14,1.2517291042692096,1.540695535033517,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,59,hmm,Gaussian HMM,12,14;15;16;17;18;19;20;21;22;23;24;25,14,1.0917905803789452,1.3062556439652693,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,25,linear,Linear,12,17;18;19;20;21;22;23;24;25;26;27;28,17,1.3781132901634645,1.9093140626954161,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,25,seasonal,Seasonal,12,17;18;19;20;21;22;23;24;25;26;27;28,17,1.3008166848970848,1.766114868782223,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,25,hmm,Gaussian HMM,12,17;18;19;20;21;22;23;24;25;26;27;28,17,1.273480016004765,1.6636697246817604,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,159,linear,Linear,12,20;21;22;23;24;25;26;27;28;29;30;31,20,1.447465465505835,1.8422453620486994,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,159,seasonal,Seasonal,12,20;21;22;23;24;25;26;27;28;29;30;31,20,1.2618637788102145,1.6216772229223357,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,159,hmm,Gaussian HMM,12,20;21;22;23;24;25;26;27;28;29;30;31,20,1.2260869732750113,1.525099684992749,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,172,linear,Linear,12,23;24;25;26;27;28;29;30;31;32;33;34,23,1.257520108537816,1.499707758829922,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,172,seasonal,Seasonal,12,23;24;25;26;27;28;29;30;31;32;33;34,23,1.2783512078626553,1.6442255177764535,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,172,hmm,Gaussian HMM,12,23;24;25;26;27;28;29;30;31;32;33;34,23,1.2524284374505559,1.5566822829172529,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,15,linear,Linear,12,26;27;28;29;30;31;32;33;34;35;36;37,26,1.4293949965921022,1.7227030989819352,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,15,seasonal,Seasonal,12,26;27;28;29;30;31;32;33;34;35;36;37,26,1.3060858509210906,1.6540279360004588,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,15,hmm,Gaussian HMM,12,26;27;28;29;30;31;32;33;34;35;36;37,26,1.3040694181418975,1.6027991015425413,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,65,linear,Linear,12,29;30;31;32;33;34;35;36;37;38;39;40,29,1.446319351573386,1.9539059387425457,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,65,seasonal,Seasonal,12,29;30;31;32;33;34;35;36;37;38;39;40,29,1.049489274070382,1.1777719979347012,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,65,hmm,Gaussian HMM,12,29;30;31;32;33;34;35;36;37;38;39;40,29,0.9690078310174984,1.0845338096188017,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,27,linear,Linear,12,32;33;34;35;36;37;38;39;40;41;42;43,32,1.4236177317702083,1.6246422497178898,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,27,seasonal,Seasonal,12,32;33;34;35;36;37;38;39;40;41;42;43,32,1.0801983377897149,1.2739819530561616,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,27,hmm,Gaussian HMM,12,32;33;34;35;36;37;38;39;40;41;42;43,32,0.969651572742901,1.0492502781594057,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,11,linear,Linear,12,35;36;37;38;39;40;41;42;43;44;45;46,35,1.0722197264555828,1.2681650144139762,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,11,seasonal,Seasonal,12,35;36;37;38;39;40;41;42;43;44;45;46,35,0.9092340457303094,1.1501201348029928,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,11,hmm,Gaussian HMM,12,35;36;37;38;39;40;41;42;43;44;45;46,35,0.7773102115334285,0.8990512080216327,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,2,linear,Linear,12,38;39;40;41;42;43;44;45;46;47;48;49,38,0.9247523183917137,1.0378262721739675,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,2,seasonal,Seasonal,12,38;39;40;41;42;43;44;45;46;47;48;49,38,1.0754665229051759,1.3157475486159333,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,2,hmm,Gaussian HMM,12,38;39;40;41;42;43;44;45;46;47;48;49,38,0.8611766579679179,0.9801815466726588,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,18,linear,Linear,12,41;42;43;44;45;46;47;48;49;50;51;52,41,0.9364715927428722,1.1925647553154797,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,18,seasonal,Seasonal,12,41;42;43;44;45;46;47;48;49;50;51;52,41,1.0242697277577355,1.2780685146423456,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,18,hmm,Gaussian HMM,12,41;42;43;44;45;46;47;48;49;50;51;52,41,0.7992578668626144,0.9836778016531237,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,1,linear,Linear,12,43;44;45;46;47;48;49;50;51;52;53;54,43,0.8880043686866593,1.1127557019491718,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,1,seasonal,Seasonal,12,43;44;45;46;47;48;49;50;51;52;53;54,43,0.9639193185645003,1.2304539410517543,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,1,hmm,Gaussian HMM,12,43;44;45;46;47;48;49;50;51;52;53;54,43,0.7651064094997383,0.9255840125575485,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,20,linear,Linear,12,46;47;48;49;50;51;52;53;54;55;56;57,46,0.6307129420271137,0.7174428446620608,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,20,seasonal,Seasonal,12,46;47;48;49;50;51;52;53;54;55;56;57,46,0.7175083041183021,0.9478289252929363,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,20,hmm,Gaussian HMM,12,46;47;48;49;50;51;52;53;54;55;56;57,46,0.6170413567095191,0.739344776191508,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,38,linear,Linear,12,49;50;51;52;53;54;55;56;57;58;59;60,49,1.1903199422931294,1.293831368474394,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,38,seasonal,Seasonal,12,49;50;51;52;53;54;55;56;57;58;59;60,49,0.6310367882265527,0.7530637908530051,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,38,hmm,Gaussian HMM,12,49;50;51;52;53;54;55;56;57;58;59;60,49,0.5187154693256572,0.5924345140554372,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,200,linear,Linear,12,52;53;54;55;56;57;58;59;60;61;62;63,52,0.851045236763909,0.9676121185052631,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,200,seasonal,Seasonal,12,52;53;54;55;56;57;58;59;60;61;62;63,52,0.6053951633425017,0.7413764541637199,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,200,hmm,Gaussian HMM,12,52;53;54;55;56;57;58;59;60;61;62;63,52,0.6252040019608827,0.7408781186891408,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 2 segment(s) supplied to training.
+consecutive_12,Consecutive 12 months,21,linear,Linear,12,55;56;57;58;59;60;61;62;63;64;65;66,55,,,0,0,12,0.0,True,
+consecutive_12,Consecutive 12 months,21,seasonal,Seasonal,12,55;56;57;58;59;60;61;62;63;64;65;66,55,0.6742474701364648,0.8301619389884936,12,12,0,100.0,False,
+consecutive_12,Consecutive 12 months,21,hmm,Gaussian HMM,12,55;56;57;58;59;60;61;62;63;64;65;66,55,0.6286023407343494,0.7736813304466168,12,12,0,100.0,False,Gaussian HMM fitted with 2 states using only contiguous observed segments; 1 segment(s) supplied to training.

@@ -1,0 +1,23 @@
+cat >> .gitignore <<'EOF'
+
+# Python virtual environments
+.venv/
+venv/
+venv_win/
+**/.venv/
+**/venv/
+**/venv_win/
+
+# Python generated files
+__pycache__/
+**/__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+**/.env
+.env.*
+**/.env.*
+!.env.example
+!**/.env.example
+EOF
